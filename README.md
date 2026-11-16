@@ -2,7 +2,7 @@
 
 `pages` 分支保存 GitHub Pages 与 Vercel 共用的静态网页及部署配置。项目源码、资料提取脚本和测试保留在 [`main` 分支](https://github.com/Rechargeable-Leonardo/Takashima-Ekidan/tree/main)。
 
-当前仅准备文件，尚未发布网站。没有自动发布工作流，Vercel 的 Git 自动部署已关闭。
+GitHub Pages 已配置为从 `pages` 分支的 `docs` 目录发布，Vercel 的 Git 自动部署仍保持关闭。
 
 ## 文件
 
@@ -17,9 +17,11 @@ pages 分支/
 
 ## GitHub Pages
 
-网页位于 `docs/`，已准备 `.nojekyll`。以后确认发布时，发布来源应选 **Deploy from a branch → pages → /docs**。
+网页位于 `docs/`，包含 `.nojekyll`。仓库发布来源已设置为 **Deploy from a branch → pages → /docs**，并启用 HTTPS。
 
-目前不修改仓库 Pages 设置，也不添加或触发自动部署工作流。提交此分支只用于保存部署文件。
+网站地址：[略筮法](https://rechargeable-leonardo.github.io/Takashima-Ekidan/)。
+
+更新本分支的 `docs/index.html` 并推送后，GitHub Pages 会重新发布网页；使用 GitHub 内置的分支发布流程，无需添加自定义部署工作流。
 
 ## Vercel
 
