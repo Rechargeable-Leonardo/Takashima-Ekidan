@@ -1,0 +1,18 @@
+# Original application assets are only needed to re-extract the database.
+/base/*
+!/base/README.md
+
+# Local analysis and tool-specific configuration.
+/.work/
+/.openai/
+__pycache__/
+*.py[cod]
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
+
+# Exported GitHub Pages bundles are separate from this source project.
+/略筮法-GitHub-Pages/
+/略筮法-GitHub-Pages.zip

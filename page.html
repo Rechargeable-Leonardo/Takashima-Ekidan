@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0d0d">
+<meta name="description" content="四十九策，三变成卦。高岛略筮法交互模拟，逐步演示分二、挂一、揲数，查看本卦、动爻与之卦。">
+<title>略筮法</title>
+<style>
+/*__STYLES__*/
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 1440 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="orbit" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#235cff"/><stop offset=".4" stop-color="#54c9e8"/><stop offset=".65" stop-color="#a789ff"/><stop offset="1" stop-color="#e7aa69"/></linearGradient><radialGradient id="ambient"><stop stop-color="#1a4569" stop-opacity=".7"/><stop offset="1" stop-color="#080d16" stop-opacity="0"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<rect width="1440" height="480" fill="#090e17"/><ellipse cx="870" cy="235" rx="610" ry="340" fill="url(#ambient)"/>
+<g transform="translate(920 238) rotate(-15)" fill="none" stroke="url(#orbit)"><circle r="208" stroke-opacity=".24"/><circle r="182" stroke-opacity=".3" stroke-dasharray="2 9"/><circle r="130" stroke-opacity=".17"/><path d="M0-192 136-136 192 0 136 136 0 192-136 136-192 0-136-136Z" stroke-width="2" stroke-opacity=".8"/><path d="M0-160 113-113 160 0 113 113 0 160-113 113-160 0-113-113Z" stroke-opacity=".4"/><path d="M-136-136 136 136M-192 0H192M-136 136 136-136M0-192V192" stroke-opacity=".23"/><path d="M0-192 136-136 192 0 136 136 0 192-136 136-192 0-136-136Z" stroke-width="9" filter="url(#glow)" stroke-opacity=".35"/><path d="M0-80A80 80 0 1 1 0 80 40 40 0 0 1 0 0 40 40 0 0 0 0-80Z" fill="url(#orbit)" fill-opacity=".14" stroke-opacity=".7"/><circle r="80" stroke-opacity=".45"/><circle cy="-40" r="7" fill="#7fb8dd" fill-opacity=".6" stroke="none"/><circle cy="40" r="7" fill="#0b1828" stroke-opacity=".6"/></g>
+<g fill="#b1d5ec" opacity=".36" font-family="Segoe UI Symbol,serif" font-size="25" text-anchor="middle"><text x="920" y="26">☰</text><text x="1090" y="87">☱</text><text x="1144" y="245">☲</text><text x="1088" y="414">☳</text><text x="920" y="468">☴</text><text x="752" y="416">☵</text><text x="696" y="245">☶</text><text x="751" y="86">☷</text></g>
+<path d="M0 393 350 42 708 393 1064 40 1440 393M0 110 358 466 714 110 1070 466 1440 110" fill="none" stroke="#7293b1" stroke-opacity=".035"/>
+</svg>
+</div>
+<div class="topbar"><a class="brand" href="#top" aria-label="略筮法首页"><span class="brandmark" aria-hidden="true">☯</span><span class="brand-name">略筮法</span></a><nav class="nav" aria-label="主导航"><button class="active" id="navRitual" disabled><span class="nav-symbol" aria-hidden="true">⌂</span> 起卦</button><button id="methodOpen" disabled><span class="nav-symbol" aria-hidden="true">▤</span> 筮法说明</button><button id="historyOpen" disabled><span class="nav-symbol" aria-hidden="true">▣</span> 卦录 <span class="history-count" id="historyCount">0</span></button><button class="theme-toggle" id="themeToggle" aria-label="切换浅色模式" title="切换浅色模式" disabled>☀</button></nav></div>
+<section class="intro"><h1>略筮法</h1><p>静心一问，观象知变。</p><div class="hero-meta"><span>四十九策</span><span>三变成卦</span><span>一爻知变</span></div><a class="hero-scroll" href="#ritual" aria-label="向下开始演筮">开始演筮 <span aria-hidden="true">⌄</span></a></section>
+</header>
+<div class="shell">
+<main>
+<div class="startup-notice" id="startupNotice" role="status"><strong>正在启动交互演筮。</strong>若此提示持续显示，请刷新页面；仍无法起卦时，可通过浏览器控制台查看具体报错。</div>
+<noscript><div class="startup-notice"><strong>当前未启用 JavaScript，起卦功能无法运行。</strong>请用允许 JavaScript 的 Chrome 或 Edge 直接打开本地 HTML 文件。</div></noscript>
+<div class="workspace">
+<div class="main-column">
+<section class="ritual" id="ritual" aria-label="略筮演示">
+<div class="ritual-heading"><div class="ritual-heading-copy"><h2>略筮模拟</h2><p><span>☷ 三变略筮</span><span>本卦 · 动爻 · 之卦</span><span>卦录仅存于本机</span></p></div><button class="btn library-open" id="libraryOpen" disabled>浏览资料库 ↗</button></div>
+<div class="question-block"><label class="field-label" for="question">所问之事 <span class="optional">选填 · 只存于此浏览器</span></label><div class="question-wrap"><span aria-hidden="true">问</span><input id="question" maxlength="240" autocomplete="off" placeholder="此刻，你想问什么？"></div></div>
+<ol class="steps" id="steps" aria-label="起卦进度"><li class="current" aria-current="step"><span class="step-number">1</span>取太极</li><li><span class="step-number">2</span>定下卦</li><li><span class="step-number">3</span>定上卦</li><li><span class="step-number">4</span>定动爻</li><li><span class="step-number">5</span>成卦</li></ol>
+<div class="stage" id="stage" aria-live="polite" aria-atomic="true">
+<div class="stage-heading"><div class="stage-kicker">大衍之数五十</div><h2>取一为太极</h2><p class="stage-description">五十策，取一不用。余四十九策，静候一问。</p></div>
+<div class="stage-scene"><div class="stage-visual"><div class="ready-scene"><div class="bamboo-scene"><div class="pile-wrap"><div class="stalk-pile" style="--tilt:0deg" aria-hidden="true">
+<i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i>
+<i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i>
+<i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i>
+<i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i>
+<i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i><i class="stalk"></i>
+</div><div class="pile-label">筮竹 <strong>五十</strong> 策</div></div></div></div></div><div class="stage-control"></div></div><div class="formula"></div><p class="stage-note">交互就绪后，点击下方开始三变略筮</p>
+</div>
+<div class="actions"><button class="btn primary" id="nextButton" disabled>取一为太极 <span class="arrow" aria-hidden="true">→</span></button><button class="btn" id="quickButton" disabled>一键成卦 <span aria-hidden="true">↗</span></button><button class="reset-icon" id="resetButton" title="重新起卦" aria-label="重新起卦" disabled>↺</button></div>
+</section>
+<div class="under-note"><span><span class="dot">●</span>每一变重新合蓍，依次取下卦、上卦、动爻</span><span>计算机随机模拟 · 文化学习与个人思考</span></div>
+<section class="log-panel" aria-label="三变记录"><div class="section-label"><span>三变记录</span><span class="log-count" id="logCount">零 / 三</span></div><div class="log-grid" id="logs"><div class="log-item"><span class="log-num" aria-hidden="true">一</span><div class="log-title">第一变 · 定下卦</div><div class="empty-line"></div></div><div class="log-item"><span class="log-num" aria-hidden="true">二</span><div class="log-title">第二变 · 定上卦</div><div class="empty-line"></div></div><div class="log-item"><span class="log-num" aria-hidden="true">三</span><div class="log-title">第三变 · 定动爻</div><div class="empty-line"></div></div></div></section>
+</div>
+<aside class="sidebar" aria-label="卦象与提示"><section class="result-card" id="resultCard" aria-live="polite"><div class="card-top"><span>此刻卦象</span><span class="live-dot">待起卦</span></div><div class="hex-placeholder"><div class="hex-diagram" role="img" aria-label="六爻尚未确定"><div class="hex-line unknown"><span class="line-order" aria-hidden="true">上</span><i></i></div><div class="hex-line unknown"><span class="line-order" aria-hidden="true">五</span><i></i></div><div class="hex-line unknown"><span class="line-order" aria-hidden="true">四</span><i></i></div><div class="hex-line unknown"><span class="line-order" aria-hidden="true">三</span><i></i></div><div class="hex-line unknown"><span class="line-order" aria-hidden="true">二</span><i></i></div><div class="hex-line unknown"><span class="line-order" aria-hidden="true">初</span><i></i></div></div></div><div class="result-name">卦象待成</div><div class="result-subtitle">静待三变，内外相成</div><div class="result-line"></div><div class="result-meta"><span>下卦 <strong>待定</strong></span><span>上卦 <strong>待定</strong></span></div><div class="result-footer"><p class="progress-caption">先立内卦，后成外卦。<br>一爻发动，始见其变。</p></div></section><section class="guide-card"><h2 class="small-heading">一事一问，心诚意专</h2><p>起卦之前，先收住心念。<br>想清楚一件事，再随筮观变。</p><div class="trigram-strip" id="trigramStrip" aria-label="先天八卦数"><div class="trigram-item"><div class="symbol">☰</div><div class="trigram-name">乾</div><div class="trigram-n">1</div></div><div class="trigram-item"><div class="symbol">☱</div><div class="trigram-name">兑</div><div class="trigram-n">2</div></div><div class="trigram-item"><div class="symbol">☲</div><div class="trigram-name">离</div><div class="trigram-n">3</div></div><div class="trigram-item"><div class="symbol">☳</div><div class="trigram-name">震</div><div class="trigram-n">4</div></div><div class="trigram-item"><div class="symbol">☴</div><div class="trigram-name">巽</div><div class="trigram-n">5</div></div><div class="trigram-item"><div class="symbol">☵</div><div class="trigram-name">坎</div><div class="trigram-n">6</div></div><div class="trigram-item"><div class="symbol">☶</div><div class="trigram-name">艮</div><div class="trigram-n">7</div></div><div class="trigram-item"><div class="symbol">☷</div><div class="trigram-name">坤</div><div class="trigram-n">8</div></div></div></section></aside>
+</div>
+<section class="reading" id="reading" hidden></section>
+</main>
+<footer class="footer"><span class="footer-brand">略筮法 <span style="font:10px var(--sans);letter-spacing:1px;margin-left:10px">于变中，见其常。</span></span><span>以《高岛易断》三变略筮为法</span><div class="footer-right"><button id="footerMethod" disabled>规则与资料来源 ↗</button><span>一切卦录仅保存在本机浏览器</span></div></footer>
+</div>
+<dialog class="modal" id="methodDialog" aria-labelledby="methodTitle"><div class="modal-head"><h2 id="methodTitle">略筮之法</h2><button class="close" data-close="methodDialog" aria-label="关闭说明">×</button></div><div class="modal-body"><h3>五十取一，三变成卦</h3><p>本页采用《高岛易断》“易占筮仪”中的分二、挂一略筮法，顺序为下卦、上卦、动爻。网传先上卦或省略挂一的做法与本页不同。</p><ol><li><strong>取太极：</strong>五十策中取一策不用，四十九策参与演筮。</li><li><strong>第一变，下卦：</strong>将四十九策分成非空的左右两束，从右束取一策“挂一”。左束八策一数，所得余数再加挂一，得一至八，对应先天八卦数。</li><li><strong>第二变，上卦：</strong>重新合拢四十九策，重复分二、挂一、八策计数，所得为上卦。</li><li><strong>第三变，动爻：</strong>再合拢四十九策，分二、挂一，改以六策计数；余数加挂一，得一至六，分别为初爻至上爻。</li></ol><p class="method-formula">卦数 =（左束策数 % 8）+ 1<br>爻位 =（左束策数 % 6）+ 1<br>整除时余数为 0，加挂一后得 1。</p><h3>数字模拟如何取数</h3><p>“随机分蓍”用浏览器加密随机源，在左束 1–48 策之间等概率选取，其余为右束。每次重新取数，因此八卦各为 1/8、六爻各为 1/6；这是本页的数字模型，真实手分蓍草的分布可能不同。也可拖动滑杆手动选定分束数量。</p><h3>读卦顺序</h3><p>下卦为内，上卦为外；六爻自下往上数。先观本卦，再读唯一动爻的爻辞；将该爻阴阳互换，得到之卦（变卦），作为变化的参照。本页展示公版《周易》古文，不自动生成吉凶判断。</p><h3>规则与经文资料</h3><div class="method-sources"><a href="https://dl.ndl.go.jp/pid/760542" target="_blank" rel="noopener noreferrer">《高岛易断》卷一 · 国立国会图书馆 ↗</a><a href="https://www.aki-ta.com/eki10/" target="_blank" rel="noopener noreferrer">竹村亚希子 · 筮法说明 ↗</a><a href="https://zh.wikisource.org/wiki/周易" target="_blank" rel="noopener noreferrer">《周易》原文 · 维基文库 ↗</a></div><h3>本地卦录</h3><p>完成三变后，自动在当前浏览器保存最近十二次卦录。占题与结果不会由本页上传。浏览器清理数据后记录也会移除，可使用“下载卦录”另存文本。</p></div></dialog>
+<dialog class="modal" id="historyDialog" aria-labelledby="historyTitle"><div class="modal-head"><h2 id="historyTitle">往日卦录</h2><button class="close" data-close="historyDialog" aria-label="关闭卦录">×</button></div><div class="modal-body"><div class="history-list" id="historyList"></div><p class="history-foot" id="historyFoot">最近十二次 · 点选可回看结果与分蓍记录 · 仅存于当前浏览器</p></div></dialog>
+<a class="back-to-top" href="#top" aria-label="回到顶部" title="回到顶部">↑</a>
+<dialog class="modal library-modal" id="libraryDialog" aria-labelledby="libraryTitle">
+<div class="modal-head"><div><h2 id="libraryTitle">卦文与占例资料库</h2><small>按原库查阅 · 无需起卦</small></div><button class="close" data-close="libraryDialog" aria-label="关闭资料库">×</button></div>
+<div class="modal-body">
+<div class="library-controls">
+<label>资料类别<select id="libraryCorpus"><option value="gaodao">高岛占断与占例</option><option value="yilin">焦氏易林</option><option value="classical">卦辞与爻辞译解</option><option value="commentary">卦文白话与解读</option><option value="treatise">易传</option><option value="categories">八卦万物类占</option></select></label>
+<label>资料字形<select id="libraryScript"><option value="cn">简体</option><option value="tw">繁體</option></select></label>
+<label id="libraryHexagramField">本卦<select id="libraryHexagram" aria-label="资料本卦"></select></label>
+<label id="libraryLineField">卦／爻位<select id="libraryLine" aria-label="资料爻位"></select></label>
+<label id="libraryTargetField" hidden>之卦<select id="libraryTarget" aria-label="易林之卦"></select></label>
+<label id="libraryChapterField" hidden>篇章<select id="libraryChapter" aria-label="易传篇章"></select></label>
+<label id="libraryTrigramField" hidden>八卦<select id="libraryTrigram" aria-label="万物类占八卦"></select></label>
+</div>
+<article id="libraryContent" class="library-content"></article>
+<div class="library-actions"><button class="btn" id="copyLibrary">复制当前条目 ↗</button><button class="btn" id="downloadLibrary">下载当前条目 ↓</button></div>
+</div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+/*__CORE__*/
+const HEXAGRAMS = /*__HEXAGRAMS__*/;
+/*__APP__*/
+</script>
+</body>
+</html>
